@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model TrendSnapshot {
+  id          Int      @id @default(autoincrement())
+  city        String
+  region      String?
+  country     String
+  weather     String
+  temperature Int
+  summary     String
+  createdAt   DateTime @default(now())
+  looks       TrendLook[]
+}
+
+model TrendLook {
+  id              Int      @id @default(autoincrement())
+  trendSnapshotId Int
+  title           String
+  vibe            String
+  description     String
+  pieces          String[]
+  palette         String[]
+  occasion        String
+  trendSignal     String
+  createdAt       DateTime @default(now())
+  trendSnapshot   TrendSnapshot @relation(fields: [trendSnapshotId], references: [id], onDelete: Cascade)
+}
